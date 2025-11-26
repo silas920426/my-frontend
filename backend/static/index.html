@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Responsive Sensor Dashboard</title>
+<style>
+    /* 整個 body 自適應 */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    h1, h2, h3 { text-align: center; }
+
+    /* 上半區 Gauge */
+    .gauge-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 2%;
+        margin-bottom: 40px;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .gauge-container canvas {
+        width: 100%;      /* 左右各占比例 */
+        height: auto;    /* 高度自動 */
+    }
+
+    /* 下半區折線圖 */
+    .chart-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .chart-container canvas {
+        width: 100%;     /* 全寬顯示 */
+        height: auto;
+    }
+</style>
+</head>
+<body>
+
+<h1>Responsive Sensor Dashboard</h1>
+
+<!-- 上半區 Gauge -->
+<div class="gauge-container">
+    <div>
+        <h3>Temperature (°C)</h3>
+        <canvas id="tempGauge"></canvas>
+    </div>
+    <div>
+        <h3>Humidity (%)</h3>
+        <canvas id="humGauge"></canvas>
+    </div>
+</div>
+
+<!-- 下半區折線圖 -->
+<div class="chart-container">
+    <div>
+        <h3>Temperature Line Chart</h3>
+        <canvas id="tempLineChart"></canvas>
+    </div>
+    <div>
+        <h3>Humidity Line Chart</h3>
+        <canvas id="humLineChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/chart.js"></script>
+</body>
+</html>
